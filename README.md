@@ -1,0 +1,30 @@
+# ShopShield
+
+## CY-351 Phase 0 Scope Pack
+
+ShopShield is a multi-role e-commerce platform designed for security assessment. It will be implemented in two controlled states:
+
+- `vulnerable`: an intentionally insecure version with realistic, documented flaws.
+- `hardened`: the same application after mitigations are applied and verified.
+
+### Team
+
+- Lead: Ahmad Faraz (231341)
+- Member: Abdullah Tarar (231335)
+
+### Planned stack
+
+- Flask and Flask-SQLAlchemy for the web application and REST API.
+- PostgreSQL as the primary database.
+- Server-rendered HTML, Bootstrap, and JavaScript for the frontend.
+- Docker Compose for repeatable local setup.
+- Pytest for regression tests; Burp Suite Community and OWASP ZAP for authorized local testing.
+
+### Repository branches
+
+- `main`: project documentation and approved merge history.
+- `vulnerable`: intentional-flaw implementation and exploitation evidence.
+- `hardened`: mitigation implementation and side-by-side verification.
+
+The complete scope and architecture are documented in `docs/Scope_Pack.md`. Do not deploy the vulnerable version to a public host. Use synthetic data and local testing only.
+
