@@ -51,7 +51,7 @@ The browser frontend communicates with Flask routes and an authenticated REST AP
 
 | Technology | Reason |
 | --- | --- |
-| Python Flask | Small, understandable web framework suitable for explaining every route in a viva. |
+| Python Flask | Small, understandable web framework suitable for a two-person security project. |
 | Flask-SQLAlchemy | Consistent database access while allowing explicit secure-query demonstrations. |
 | PostgreSQL | Real relational database suitable for users, orders, payments, inventory, and audit history. |
 | Jinja, Bootstrap, JavaScript | A simple frontend that demonstrates browser security controls without hiding behavior behind a large framework. |
@@ -88,7 +88,7 @@ The repository will remain private. The team will use progressive commits and ke
 
 ## Originality and ethics declaration
 
-We, Ahmad Faraz (231341) and Abdullah Tarar (231335), declare that ShopShield is an original educational project designed for CY-351. We will use synthetic data and test only systems we own or are explicitly authorized to test. We will not deploy the vulnerable version publicly or target third-party production systems. Any AI assistance used for drafting or coding will be disclosed, reviewed by the team, and explained by each member during the viva. We accept responsibility for understanding, testing, and defending the submitted work.
+We, Ahmad Faraz (231341) and Abdullah Tarar (231335), declare that ShopShield is an original educational project designed for CY-351. We will use synthetic data and test only systems we own or are explicitly authorized to test. We will not deploy the vulnerable version publicly or target third-party production systems. Any AI assistance used for drafting or coding will be disclosed and reviewed by the team. We accept responsibility for understanding, testing, and defending the submitted work.
 
 ## Phase 0 deliverables
 
