@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ShopShield Phase 1</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 960px; margin: 2rem auto; padding: 0 1rem; color: #111; }
+    header { border-bottom: 2px solid #111; margin-bottom: 1.5rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; }
+    section { border: 1px solid #bbb; padding: 1rem; border-radius: 8px; }
+    input, button { padding: .6rem; margin: .25rem 0; width: 100%; box-sizing: border-box; }
+    button { cursor: pointer; background: #111; color: white; border: 0; border-radius: 4px; }
+    pre { background: #f4f4f4; padding: .75rem; overflow-x: auto; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>ShopShield</h1>
+    <p>CY-351 Phase 1 vulnerable skeleton and attack-surface baseline.</p>
+  </header>
+  <div class="grid">
+    <section>
+      <h2>Login</h2>
+      <form id="login-form">
+        <input name="email" type="email" placeholder="email" required>
+        <input name="password" type="password" placeholder="password" required>
+        <button>Login</button>
+      </form>
+      <button id="logout">Logout</button>
+      <pre id="session-output">Not logged in.</pre>
+    </section>
+    <section>
+      <h2>Register</h2>
+      <form id="register-form">
+        <input name="email" type="email" placeholder="email" required>
+        <input name="password" type="password" placeholder="password" minlength="8" required>
+        <select name="role"><option value="customer">Customer</option><option value="seller">Seller</option></select>
+        <button>Register</button>
+      </form>
+    </section>
+  </div>
+  <section>
+    <h2>Catalog</h2>
+    <button id="load-products">Load products</button>
+    <pre id="products-output">Click to load the seeded catalog.</pre>
+  </section>
+  <script>
+    const output = document.querySelector('#session-output');
+    async function api(path, options = {}) {
+      const response = await fetch(path, {headers: {'Content-Type': 'application/json'}, ...options});
+      const body = await response.json();
+      if (!response.ok) throw new Error(body.error || 'Request failed');
+      return body;
+    }
+    document.querySelector('#login-form').addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const form = new FormData(event.target);
+      try { output.textContent = JSON.stringify(await api('/api/auth/login', {method: 'POST', body: JSON.stringify(Object.fromEntries(form))}), null, 2); }
+      catch (error) { output.textContent = error.message; }
+    });
+    document.querySelector('#register-form').addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const form = new FormData(event.target);
+      try { output.textContent = JSON.stringify(await api('/api/auth/register', {method: 'POST', body: JSON.stringify(Object.fromEntries(form))}), null, 2); }
+      catch (error) { output.textContent = error.message; }
+    });
+    document.querySelector('#logout').addEventListener('click', async () => {
+      try { output.textContent = JSON.stringify(await api('/api/auth/logout', {method: 'POST'}), null, 2); }
+      catch (error) { output.textContent = error.message; }
+    });
+    document.querySelector('#load-products').addEventListener('click', async () => {
+      try { document.querySelector('#products-output').textContent = JSON.stringify(await api('/api/products'), null, 2); }
+      catch (error) { document.querySelector('#products-output').textContent = error.message; }
+    });
+  </script>
+</body>
+</html>
+
