@@ -1,0 +1,29 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: shopshield
+      POSTGRES_USER: shopshield
+      POSTGRES_PASSWORD: shopshield
+    volumes:
+      - shopshield_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U shopshield -d shopshield"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  web:
+    build: .
+    environment:
+      SECRET_KEY: phase1-docker-secret-change-me
+      DATABASE_URL: postgresql+psycopg://shopshield:shopshield@db:5432/shopshield
+    ports:
+      - "5000:5000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  shopshield_pgdata:
+
