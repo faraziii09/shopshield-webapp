@@ -11,6 +11,7 @@ ShopShield is a multi-role e-commerce platform designed for security assessment.
 
 - Lead: Ahmad Faraz (231341)
 - Member: Abdullah Tarar (231335)
+- Member: Husnain Khan (231319)
 
 ### Planned stack
 
