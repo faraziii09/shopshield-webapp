@@ -2,7 +2,7 @@
 
 **Project:** ShopShield - Multi-Role E-Commerce Security Platform  
 **Course:** CY-351 Web Application Security  
-**Team:** Ahmad Faraz (231341, lead) and Abdullah Tarar (231335)  
+**Team:** Ahmad Faraz (231341, lead), Abdullah Tarar (231335), and Husnain Khan (231319)  
 **Implementation snapshot:** Phase 1 vulnerable-skeleton baseline
 
 ## 1. Actual runnable implementation
