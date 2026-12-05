@@ -64,11 +64,11 @@ def test_customer_can_place_order_and_only_sees_own_orders(client):
     assert orders[0]["quantity"] == 2
 
 
-def test_self_registration_rejects_admin_role(client):
+def test_vulnerable_registration_allows_admin_role(client):
     response = client.post(
         "/api/auth/register",
         json={"email": "attacker@example.test", "password": "Password123!", "role": "admin"},
     )
-    assert response.status_code == 400
-    assert client.post("/api/auth/login", json={"email": "attacker@example.test", "password": "Password123!"}).status_code == 401
+    assert response.status_code == 201
+    assert response.get_json()["user"]["role"] == "admin"
 
