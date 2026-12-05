@@ -29,7 +29,7 @@ ShopShield is a multi-role e-commerce platform designed for security assessment.
 
 The complete scope and architecture are documented in `docs/Scope_Pack.md`. The Phase 1 runnable skeleton and its actual attack surface are documented in `docs/Phase1_Attack_Surface_Threat_Model.md`.
 
-## Phase 1 quick start
+## Phase 2 vulnerable build
 
 ```powershell
 python -m venv .venv
@@ -40,9 +40,9 @@ flask reset-db
 flask run --debug
 ```
 
-Open `http://127.0.0.1:5000`. Seed accounts use the password `Password123!`.
+Open `http://127.0.0.1:5000`. Seed accounts use the password `Password123!`. The intentionally vulnerable implementation and its proof-of-concept tests are documented in `docs/Phase2_Findings_Log.md`.
 
-Run the automated baseline checks with `pytest -q`. For PostgreSQL, use `docker compose up --build`.
+Run the full vulnerable-lab checks with `pytest -q`. For PostgreSQL, use `docker compose up --build`.
 
 Do not deploy the vulnerable version to a public host. Use synthetic data and local testing only.
 
