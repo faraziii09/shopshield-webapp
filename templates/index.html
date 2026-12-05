@@ -1,78 +1,33 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ShopShield Phase 1</title>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ShopShield Phase 2 Vulnerable Lab</title>
   <style>
-    body { font-family: Arial, sans-serif; max-width: 960px; margin: 2rem auto; padding: 0 1rem; color: #111; }
-    header { border-bottom: 2px solid #111; margin-bottom: 1.5rem; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; }
-    section { border: 1px solid #bbb; padding: 1rem; border-radius: 8px; }
-    input, button { padding: .6rem; margin: .25rem 0; width: 100%; box-sizing: border-box; }
-    button { cursor: pointer; background: #111; color: white; border: 0; border-radius: 4px; }
-    pre { background: #f4f4f4; padding: .75rem; overflow-x: auto; }
+    body{font-family:Arial,sans-serif;max-width:1100px;margin:2rem auto;padding:0 1rem;color:#111}header{border-bottom:2px solid #111;margin-bottom:1rem}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem}section{border:1px solid #bbb;padding:1rem;border-radius:8px;margin:.8rem 0}input,button,select,textarea{padding:.55rem;margin:.25rem 0;width:100%;box-sizing:border-box}button{cursor:pointer;background:#111;color:#fff;border:0;border-radius:4px}pre{background:#f4f4f4;padding:.75rem;overflow:auto}.warning{border-left:5px solid #b00;padding:.7rem;background:#fff4f4}.review{border-bottom:1px solid #ddd;padding:.4rem}
   </style>
 </head>
 <body>
-  <header>
-    <h1>ShopShield</h1>
-    <p>CY-351 Phase 1 vulnerable skeleton and attack-surface baseline.</p>
-  </header>
+  <header><h1>ShopShield</h1><p>CY-351 Phase 2 — vulnerable local e-commerce lab</p></header>
+  <p class="warning">Private synthetic-data lab only. The vulnerable branch intentionally contains documented flaws for authorized testing.</p>
   <div class="grid">
-    <section>
-      <h2>Login</h2>
-      <form id="login-form">
-        <input name="email" type="email" placeholder="email" required>
-        <input name="password" type="password" placeholder="password" required>
-        <button>Login</button>
-      </form>
-      <button id="logout">Logout</button>
-      <pre id="session-output">Not logged in.</pre>
-    </section>
-    <section>
-      <h2>Register</h2>
-      <form id="register-form">
-        <input name="email" type="email" placeholder="email" required>
-        <input name="password" type="password" placeholder="password" minlength="8" required>
-        <select name="role"><option value="customer">Customer</option><option value="seller">Seller</option></select>
-        <button>Register</button>
-      </form>
-    </section>
+    <section><h2>Login</h2><form id="login-form"><input name="email" type="email" placeholder="email" required><input name="password" type="password" placeholder="password" required><button>Login</button></form><button id="logout">Logout</button><button id="profile-escalate">Demo mass-assignment role change</button><pre id="session-output">Not logged in.</pre></section>
+    <section><h2>Register</h2><form id="register-form"><input name="email" type="email" placeholder="email" required><input name="password" type="password" placeholder="password" minlength="4" required><select name="role"><option value="customer">Customer</option><option value="seller">Seller</option><option value="admin">Administrator (vulnerable demo)</option></select><button>Register</button></form></section>
+    <section><h2>Search</h2><input id="search" placeholder="catalog search"><button id="load-products">Search catalog</button><pre id="products-output">Click to load the catalog.</pre></section>
   </div>
-  <section>
-    <h2>Catalog</h2>
-    <button id="load-products">Load products</button>
-    <pre id="products-output">Click to load the seeded catalog.</pre>
-  </section>
+  <section><h2>Review demo</h2><form id="review-form"><input name="product_id" type="number" value="1"><textarea name="body" placeholder="Review body"></textarea><button>Add review</button></form><button id="load-detail">Load product and reviews</button><div id="reviews-output"></div></section>
+  <section><h2>Order demo</h2><form id="order-form"><input name="product_id" type="number" value="1"><input name="quantity" type="number" value="1"><input name="coupon_code" value="WELCOME500"><button>Place order</button></form><pre id="order-output"></pre></section>
   <script>
-    const output = document.querySelector('#session-output');
-    async function api(path, options = {}) {
-      const response = await fetch(path, {headers: {'Content-Type': 'application/json'}, ...options});
-      const body = await response.json();
-      if (!response.ok) throw new Error(body.error || 'Request failed');
-      return body;
-    }
-    document.querySelector('#login-form').addEventListener('submit', async (event) => {
-      event.preventDefault();
-      const form = new FormData(event.target);
-      try { output.textContent = JSON.stringify(await api('/api/auth/login', {method: 'POST', body: JSON.stringify(Object.fromEntries(form))}), null, 2); }
-      catch (error) { output.textContent = error.message; }
-    });
-    document.querySelector('#register-form').addEventListener('submit', async (event) => {
-      event.preventDefault();
-      const form = new FormData(event.target);
-      try { output.textContent = JSON.stringify(await api('/api/auth/register', {method: 'POST', body: JSON.stringify(Object.fromEntries(form))}), null, 2); }
-      catch (error) { output.textContent = error.message; }
-    });
-    document.querySelector('#logout').addEventListener('click', async () => {
-      try { output.textContent = JSON.stringify(await api('/api/auth/logout', {method: 'POST'}), null, 2); }
-      catch (error) { output.textContent = error.message; }
-    });
-    document.querySelector('#load-products').addEventListener('click', async () => {
-      try { document.querySelector('#products-output').textContent = JSON.stringify(await api('/api/products'), null, 2); }
-      catch (error) { document.querySelector('#products-output').textContent = error.message; }
-    });
+    const sessionOut=document.querySelector('#session-output');
+    async function api(path, options={}){const r=await fetch(path,{headers:{'Content-Type':'application/json',...(options.headers||{})},...options});const b=await r.json();if(!r.ok)throw new Error(b.error||'Request failed');return b;}
+    document.querySelector('#login-form').addEventListener('submit',async e=>{e.preventDefault();try{sessionOut.textContent=JSON.stringify(await api('/api/auth/login',{method:'POST',body:JSON.stringify(Object.fromEntries(new FormData(e.target)))}),null,2)}catch(x){sessionOut.textContent=x.message}});
+    document.querySelector('#register-form').addEventListener('submit',async e=>{e.preventDefault();try{sessionOut.textContent=JSON.stringify(await api('/api/auth/register',{method:'POST',body:JSON.stringify(Object.fromEntries(new FormData(e.target)))}),null,2)}catch(x){sessionOut.textContent=x.message}});
+    document.querySelector('#logout').onclick=async()=>{try{sessionOut.textContent=JSON.stringify(await api('/api/auth/logout',{method:'POST'}),null,2)}catch(x){sessionOut.textContent=x.message}};
+    document.querySelector('#profile-escalate').onclick=async()=>{try{sessionOut.textContent=JSON.stringify(await api('/api/profile',{method:'PATCH',body:JSON.stringify({role:'admin'})}),null,2)}catch(x){sessionOut.textContent=x.message}};
+    document.querySelector('#load-products').onclick=async()=>{try{const q=document.querySelector('#search').value;document.querySelector('#products-output').textContent=JSON.stringify(await api('/api/products?q='+encodeURIComponent(q)),null,2)}catch(x){document.querySelector('#products-output').textContent=x.message}};
+    document.querySelector('#review-form').addEventListener('submit',async e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target));try{sessionOut.textContent=JSON.stringify(await api('/api/products/'+d.product_id+'/reviews',{method:'POST',body:JSON.stringify({body:d.body})}),null,2)}catch(x){sessionOut.textContent=x.message}});
+    document.querySelector('#load-detail').onclick=async()=>{try{const d=await api('/api/products/1');document.querySelector('#reviews-output').innerHTML=d.reviews.map(r=>'<div class="review"><b>'+r.author+'</b>: '+r.body+'</div>').join('')}catch(x){document.querySelector('#reviews-output').textContent=x.message}};
+    document.querySelector('#order-form').addEventListener('submit',async e=>{e.preventDefault();try{document.querySelector('#order-output').textContent=JSON.stringify(await api('/api/orders',{method:'POST',body:JSON.stringify(Object.fromEntries(new FormData(e.target)))}),null,2)}catch(x){document.querySelector('#order-output').textContent=x.message}});
   </script>
 </body>
 </html>
