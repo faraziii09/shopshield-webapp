@@ -7,6 +7,7 @@
 **Project:** ShopShield - Multi-Role E-Commerce Security Platform  
 **Lead:** Ahmad Faraz - 231341  
 **Member:** Abdullah Tarar - 231335  
+**Member:** Husnain Khan - 231319  
 
 ## Domain and complexity justification
 
@@ -88,7 +89,7 @@ The repository will remain private. The team will use progressive commits and ke
 
 ## Originality and ethics declaration
 
-We, Ahmad Faraz (231341) and Abdullah Tarar (231335), declare that ShopShield is an original educational project designed for CY-351. We will use synthetic data and test only systems we own or are explicitly authorized to test. We will not deploy the vulnerable version publicly or target third-party production systems. Any AI assistance used for drafting or coding will be disclosed and reviewed by the team. We accept responsibility for understanding, testing, and defending the submitted work.
+We, Ahmad Faraz (231341), Abdullah Tarar (231335), and Husnain Khan (231319), declare that ShopShield is an original educational project designed for CY-351. We will use synthetic data and test only systems we own or are explicitly authorized to test. We will not deploy the vulnerable version publicly or target third-party production systems. We accept responsibility for understanding, testing, and defending the submitted work.
 
 ## Phase 0 deliverables
 
