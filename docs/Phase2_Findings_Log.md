@@ -1,9 +1,9 @@
-# Phase 2 Findings Log - ShopShield Vulnerable Version
+# Security Assessment Findings - ShopShield Vulnerable Build
 
 **Project:** ShopShield multi-role e-commerce platform  
 **Team:** Ahmad Faraz (231341, lead), Abdullah Tarar (231335), Husnain Khan (231319)  
 **Repository:** https://github.com/faraziii09/shopshield-webapp  
-**Scope:** Private local lab, synthetic data, authorized testing only  
+**Assessment scope:** Controlled local environment using synthetic data and authorized testing only  
 **Status:** Vulnerable implementation with reproducible proof-of-concept tests
 
 ## How to reproduce
