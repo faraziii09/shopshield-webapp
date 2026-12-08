@@ -1,11 +1,8 @@
 # ShopShield
 
-## CY-351 Phase 0 Scope Pack
+## CY-351 Phase 3 hardened build
 
-ShopShield is a multi-role e-commerce platform designed for security assessment. It will be implemented in two controlled states:
-
-- `vulnerable`: an intentionally insecure version with realistic, documented flaws.
-- `hardened`: the same application after mitigations are applied and verified.
+This `hardened` branch is the secured local training build for the ShopShield e-commerce project. It retains the Phase 2 API surface while enforcing session protection, CSRF checks, object-level authorization, allowlisted input handling, safe review rendering, CORS allowlisting, upload validation, login throttling, and coupon/order integrity controls. Use synthetic data and keep the vulnerable branch private and offline.
 
 ### Team
 
@@ -13,35 +10,25 @@ ShopShield is a multi-role e-commerce platform designed for security assessment.
 - Member: Abdullah Tarar (231335)
 - Member: Husnain Khan (231319)
 
-### Planned stack
+### Run locally
 
-- Flask and Flask-SQLAlchemy for the web application and REST API.
-- PostgreSQL as the primary database.
-- Server-rendered HTML, Bootstrap, and JavaScript for the frontend.
-- Docker Compose for repeatable local setup.
-- Pytest for regression tests; Burp Suite Community and OWASP ZAP for authorized local testing.
-
-### Repository branches
-
-- `main`: project documentation and approved merge history.
-- `vulnerable`: intentional-flaw implementation and exploitation evidence.
-- `hardened`: mitigation implementation and side-by-side verification.
-
-The complete scope and architecture are documented in `docs/Scope_Pack.md`. The Phase 1 runnable skeleton and its actual attack surface are documented in `docs/Phase1_Attack_Surface_Threat_Model.md`.
-
-## Phase 1 quick start
-
-```powershell
+```text
 python -m venv .venv
-.venv\Scripts\Activate.ps1
+.venv\\Scripts\\activate
 pip install -r requirements.txt
-$env:FLASK_APP = "app.py"
-flask reset-db
-flask run --debug
+flask --app app reset-db
+flask --app app run --debug=false
 ```
 
-Open `http://127.0.0.1:5000`. Seed accounts use the password `Password123!`.
+Seeded accounts use the password `Password123!`. The account roles and attack surface are documented in `docs/Phase1_Attack_Surface_Threat_Model.md`.
 
-Run the automated baseline checks with `pytest -q`. For PostgreSQL, use `docker compose up --build`.
+### Verify the hardened controls
 
-Do not deploy the vulnerable version to a public host. Use synthetic data and local testing only.
+```text
+python -m pytest -q tests/test_phase3_hardening.py
+python -m compileall app.py tests
+```
+
+The regression suite exercises the previously demonstrated attacks and the legitimate workflows that must continue to work. The report and test matrix are in `docs/Phase3_Hardening_Report.md` and `docs/Phase3_Test_Results.md`.
+
+Branches: `vulnerable` preserves the Phase 2 training baseline; `hardened` is the submission build. Do not deploy either branch to a public network.
