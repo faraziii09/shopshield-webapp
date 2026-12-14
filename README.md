@@ -32,3 +32,7 @@ python -m compileall app.py tests
 The regression suite exercises the previously demonstrated attacks and the legitimate workflows that must continue to work. The report and test matrix are in `docs/Phase3_Hardening_Report.md` and `docs/Phase3_Test_Results.md`.
 
 Branches: `vulnerable` preserves the Phase 2 training baseline; `hardened` is the submission build. Do not deploy either branch to a public network.
+
+## Phase 4 final demonstration
+
+The assessed repository states are tagged `phase4-vulnerable` and `phase4-hardened`. Follow `docs/Phase4_Run_Instructions.md` to run the exploit suite against the vulnerable tag and then the hardened regression suite against the secured tag. The final comparison report is in `docs/Phase4_Final_Report.md`.
